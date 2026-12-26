@@ -1,17 +1,17 @@
-# Wildspark – Neuaufbau der Welt
+# Wildspark – neue Welt
 
-Wir bauen die Spielwelt neu auf. Die erste Szene ist ein Entwurf für den Startbereich der Stadt.
+Der alte Weltcode wurde ersetzt. Die erste spielbare Szene ist ein eigener, moderner Stadtbereich im handgezeichneten DS-Pixelstil.
 
-## Gestaltungsrichtung
+## Spielen
 
-- Kompakte Vogelperspektive mit klarer DS-Handheld-Lesbarkeit
-- Moderne, gerade ausgerichtete Häuser; Eingänge zeigen zur Straße
-- Abendfarben in Blau und Grau, warme Fenster, lebendige Grünflächen
-- Überschaubare Plätze und Wege, die als Spielkarte begehbar werden
-- Eigenständige Gebäude und Figuren
+Öffne [welt/](welt/). Laufe mit Pfeiltasten oder WASD. Drücke **E** oder **Leertaste**, um mit Figuren und Gebäuden zu sprechen. Auf Touchgeräten nutze das Steuerkreuz.
 
-## Vorschau
+## Stadtentwurf
 
-Der aktuelle Stadtentwurf liegt unter [welt/stadt-entwurf.png](welt/stadt-entwurf.png) und wird auf [welt/index.html](welt/index.html) gezeigt.
+Die Stadt setzt auf gerade Straßenzüge, moderne Fassaden mit Eingängen nach vorne, einen zentralen Platz und eine ruhige Abendpalette. Der Konzeptentwurf bleibt unter [monster/starter-konzepte/stadt-referenz.png](monster/starter-konzepte/stadt-referenz.png). Die drei Starterentwürfe liegen daneben, sind aber noch nicht ins Spiel eingebaut.
 
-Das Bild ist ein Konzept für die Bildsprache. Der nächste Aufbau-Schritt ist, den Stadtplan in begehbare Kacheln, Gebäude und Hindernisse zu zerlegen.
+## Dateien
+
+- `welt/index.html`: Spieloberfläche
+- `welt/style.css`: Layout und Touch-Steuerung
+- `welt/welt.js`: Karte, Pixelgrafik, Bewegung, Kollision und Dialoge
