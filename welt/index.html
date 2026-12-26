@@ -1,71 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<title>Wildspark Welt</title>
-<meta name="claude:search" content="Wildspark Welt is the explorable world of a German-language creature-collecting adventure for the browser. Walk a hero through a pixel-art village, a meadow with tall grass and a river, talk to villagers, read signs and choose one of three original starter creatures as a partner that follows along. Works with keyboard and touch controls.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#253447">
+  <title>Wildspark – Stadtentwurf</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="welt" role="img" aria-label="Spielwelt: Dorf Lichtenau, die Raschelwiese, der Flüsterwald, Goldhain, Perlhafen am See und die Frostgipfel"></canvas>
-<canvas id="oben" aria-hidden="true"></canvas>
-<p id="laden">Die Welt wird gemalt …</p>
-<h1 id="ort"></h1>
-<button id="test" hidden>Testmodus <b>Beenden</b></button>
-<div id="kreuz" role="group" aria-label="Steuerkreuz"><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M52 6Q52 2 58 2H92Q98 2 98 8V52H142Q148 52 148 58V92Q148 98 142 98H98V142Q98 148 92 148H58Q52 148 52 142V98H8Q2 98 2 92V58Q2 52 8 52H52Z"/><circle class="up" cx="75" cy="27" r="20"/><circle class="down" cx="75" cy="123" r="20"/><circle class="left" cx="27" cy="75" r="20"/><circle class="right" cx="123" cy="75" r="20"/><path class="p" d="M75 14l12 18H63ZM75 136l12-18H63ZM14 75l18-12v24ZM136 75l-18-12v24Z"/></svg></div>
-<button id="rennen" aria-pressed="false">Rennen</button>
-<button id="aktion">Reden</button>
-<p id="hilfe">Pfeiltasten: laufen, Umschalt: rennen, Leertaste: reden, K: Karte</p>
-<div id="rede" hidden><span id="name"></span><p id="text" aria-hidden="true"></p><div id="antwort" hidden><button></button><button></button></div></div>
-<button id="karteauf" aria-label="Karte ansehen"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11L17 6L31 11L43 6V37L31 42L17 37L5 42Z" fill="#acd67c"/><path d="M17 6L31 11V42L17 37Z" fill="#7cc7e0"/><path d="M5 11L17 6L31 11L43 6V37L31 42L17 37L5 42ZM17 6V37M31 11V42" fill="none"/><path d="M24 31C17 23 17 13 24 13S31 23 24 31Z" fill="#ef7a5f"/><circle cx="24" cy="20" r="2.4" fill="#fffaf0" stroke="none"/></svg></button>
-<button id="partner" aria-label="Team ansehen" hidden><img alt=""><b></b><span></span><i class="kp"><i></i></i></button>
-<section id="wahl" role="dialog" aria-modal="true" aria-labelledby="wtitel" hidden>
-  <h2 id="wtitel">Wer soll dein Partner sein?</h2>
-  <div class="buehne"><img id="gross" alt=""></div>
-  <div class="blatt">
-    <p class="kopf" aria-live="polite"><b id="wname"></b> <span id="wtyp"></span></p>
-    <p id="winfo"></p>
-    <dl id="werte"></dl>
-    <div id="karten"></div>
-    <div class="reihe"><button id="nimm"></button><button id="spaeter">Noch überlegen</button></div>
-  </div>
-</section>
-<section id="team" role="dialog" aria-modal="true" aria-labelledby="ttitel" hidden>
-  <h2 id="ttitel">Dein Team</h2>
-  <div class="tinhalt"><p>Tippe einen Spark an, dann kämpft er zuerst. Darunter wählst du, wer mit dir läuft.</p><div id="tliste"></div>
-    <p id="tbaelle"><i class="ball" aria-hidden="true"></i><span></span></p>
-    <details id="ttypen"><summary>Welcher Typ ist stark?</summary><div></div></details>
-    <h3 id="tbuch"></h3><div id="tarten"></div></div>
-  <div class="unten"><div class="reihe"><button id="tzu">Weiter geht’s</button></div></div>
-</section>
-<section id="kampf" aria-label="Kampf" hidden>
-  <div id="arena"><canvas id="kbild"></canvas>
-    <img id="kwild" alt=""><img id="kich" alt=""><canvas id="kvorn"></canvas><div id="kwelt" class="mit"><div id="kball" hidden><i class="ball" aria-hidden="true"></i></div></div><canvas id="kfx"></canvas><div id="kzahlen" class="mit"></div>
-  </div>
-  <div id="twild" class="tafel"><p><b></b><span class="lvl"></span></p><em aria-hidden="true">KP</em><div class="kp" role="img"><i></i></div><div class="unterzeile"><span class="stufe"></span><div class="rest" aria-hidden="true"></div></div><div class="marken"></div></div>
-  <div id="tich" class="tafel"><p><b></b><span class="lvl"></span></p><em aria-hidden="true">KP</em><div class="kp" role="img"><i></i></div><p class="zahl"></p><div class="ep"><i></i></div><div class="marken"></div></div>
-  <div id="kunten"><p id="ktext" aria-live="polite"></p><div id="kattacken"></div><div id="kaktionen"><button id="kfang"><i class="ball" aria-hidden="true"></i><span></span></button><button id="kwechsel">Wechseln</button><button id="kflucht">Weglaufen</button></div></div>
-</section>
-<section id="evo" role="dialog" aria-modal="true" aria-labelledby="evotext" hidden><div class="evobild"><img id="evoalt" alt=""><img id="evoneu" alt=""></div><p id="evotext" aria-live="polite"></p><button id="evozu">Super!</button></section>
-<section id="weltkarte" role="dialog" aria-modal="true" aria-labelledby="ktitel" hidden>
-  <div class="kkopf" aria-live="polite"><h2 id="ktitel"><span id="kwo"></span> <b id="kort"></b></h2><p id="kinfo"></p><ul id="ksparks"></ul></div>
-  <div class="krahmen"><div id="kflaeche"><img id="kkarte" src="pixel/region.webp" alt="" fetchpriority="low"><svg id="klinien" viewBox="0 0 1500 1050" aria-hidden="true"></svg><ul id="knamen"></ul><div id="kstand" aria-hidden="true"><canvas width="96" height="96"></canvas></div></div></div>
-  <div class="unten"><div class="reihe"><button id="kzu">Weiter geht’s</button></div></div>
-</section>
-<div id="blende"></div>
-<div id="ansage" class="vh" aria-live="polite"></div>
-<script src="osten.js"></script>
-<script src="karte.js"></script>
-<script src="regeln.js"></script>
-<script src="teile.js"></script>
-<script src="malen.js"></script>
-<script src="figuren.js"></script>
-<script src="weltkarte.js"></script>
-<script src="partner.js"></script>
-<script src="szenen.js"></script>
-<script src="effekte.js"></script>
-<script src="kampf.js"></script>
-<script src="welt.js"></script>
+  <main>
+    <header>
+      <p class="eyebrow">WILDSPARK · WELTNEUAUFBAU</p>
+      <h1>Der erste Stadtentwurf</h1>
+      <p class="intro">Eine moderne, begehbare Stadt im klaren Handheld-Pixelstil – mit geraden Hausfronten und Eingängen direkt zur Straße.</p>
+    </header>
+    <figure>
+      <img src="stadt-entwurf.png" alt="Pixelart-Entwurf eines modernen Stadtplatzes bei Dämmerung mit Labor, Klinik, Wohnhäusern, Laden und Spielfigur">
+      <figcaption>Konzeptbild · Startstadt bei Dämmerung</figcaption>
+    </figure>
+    <section aria-label="Gestaltungsmerkmale">
+      <article><span>01</span><h2>Stadt statt Mittelalter</h2><p>Moderne Fassaden, klare Fenster und gerade Straßenzüge.</p></article>
+      <article><span>02</span><h2>DS-Abenteuergefühl</h2><p>Kompakte Vogelperspektive, kleine Figuren und gut lesbare Wege.</p></article>
+      <article><span>03</span><h2>Abendfarben</h2><p>Kühles Blau-Grau, warme Fenster und satte Grünflächen.</p></article>
+    </section>
+    <footer>Wildspark · eigenständiger Weltentwurf</footer>
+  </main>
 </body>
 </html>
